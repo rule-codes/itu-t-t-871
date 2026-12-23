@@ -1,0 +1,8 @@
+extension ITU.T.T871.Segment {
+    @frozen public enum Error: Swift.Error, Hashable {
+        case marker(ITU.T.T81.Marker)
+        case identifier
+        case length(Int)
+        case unit(UInt8)
+    }
+}
