@@ -15,7 +15,7 @@ extension ITU.T.T871 {
 extension ITU.T.T871.Segment {
     static let identifier: [UInt8] = [0x4A, 0x46, 0x49, 0x46, 0x00]
 
-    public init(_ segment: ITU.T.T81.Segment) throws(Error) {
+    public init(_ segment: ITU.T.T.`81`.Segment) throws(Error) {
         guard segment.marker.application == 0 else { throw .marker(segment.marker) }
         try self.init(parameters: segment.parameters)
     }

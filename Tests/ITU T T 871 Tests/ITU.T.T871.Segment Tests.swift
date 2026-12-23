@@ -38,7 +38,7 @@ import Testing
 
     @Test func `the segment is found in a JPEG file, and a segment of another marker is refused`() throws {
         let file: [UInt8] = [0xFF, 0xD8] + ITU.T.T871.Segment().bytes + [0xFF, 0xFE, 0x00, 0x02, 0xFF, 0xD9]
-        let segments = try ITU.T.T81.Structure(parsing: file).segments
+        let segments = try ITU.T.T.`81`.Structure(parsing: file).segments
         #expect(try ITU.T.T871.Segment(segments[1]) == ITU.T.T871.Segment())
         #expect(throws: ITU.T.T871.Segment.Error.marker(.comment)) { try ITU.T.T871.Segment(segments[2]) }
     }
