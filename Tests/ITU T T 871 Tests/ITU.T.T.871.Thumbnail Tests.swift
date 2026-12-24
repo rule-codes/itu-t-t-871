@@ -1,8 +1,8 @@
 import ITU_T_T_871
 import Testing
 
-@Suite struct `ITU.T.T871.Thumbnail Tests` {
-    static func thumbnail(_ width: UInt8, _ height: UInt8, count: Int) -> ITU.T.T871.Thumbnail? {
+@Suite struct `ITU.T.T.871.Thumbnail Tests` {
+    static func thumbnail(_ width: UInt8, _ height: UInt8, count: Int) -> ITU.T.T.`871`.Thumbnail? {
         .init(
             width: width,
             height: height,
@@ -18,9 +18,9 @@ import Testing
 
     @Test func `the largest thumbnail fills a segment of 65,533 bytes, and a larger one is none`() throws {
         let largest = try #require(Self.thumbnail(251, 87, count: 21_837))
-        let segment = ITU.T.T871.Segment(thumbnail: largest)
+        let segment = ITU.T.T.`871`.Segment(thumbnail: largest)
         #expect(segment.bytes.prefix(4) == [0xFF, 0xE0, 0xFF, 0xF7])
-        #expect(try ITU.T.T871.Segment(parameters: segment.parameters) == segment)
+        #expect(try ITU.T.T.`871`.Segment(parameters: segment.parameters) == segment)
         #expect(Self.thumbnail(210, 104, count: 21_840) == nil)
     }
 }

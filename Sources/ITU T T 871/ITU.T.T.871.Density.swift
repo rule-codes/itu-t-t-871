@@ -1,4 +1,4 @@
-extension ITU.T.T871 {
+extension ITU.T.T.`871` {
     @frozen public struct Density: Hashable {
         public let unit: Unit
         public let horizontal: UInt16
@@ -12,6 +12,6 @@ extension ITU.T.T871 {
     }
 }
 
-extension ITU.T.T871.Density {
+extension ITU.T.T.`871`.Density {
     public static let square = Self(unit: .aspect, horizontal: 1, vertical: 1)
 }

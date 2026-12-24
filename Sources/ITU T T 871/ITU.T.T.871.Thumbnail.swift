@@ -1,4 +1,4 @@
-extension ITU.T.T871 {
+extension ITU.T.T.`871` {
     @frozen public struct Thumbnail: Hashable {
         public let width: UInt8
         public let height: UInt8
@@ -14,6 +14,6 @@ extension ITU.T.T871 {
     }
 }
 
-extension ITU.T.T871.Thumbnail {
+extension ITU.T.T.`871`.Thumbnail {
     static let limit = (Int(UInt16.max) - 16) / 3
 }

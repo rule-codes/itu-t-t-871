@@ -1,4 +1,4 @@
-extension ITU.T.T871 {
+extension ITU.T.T.`871` {
     @frozen public struct Code: Hashable {
         public let luma: UInt8
         public let blue: UInt8
@@ -12,9 +12,9 @@ extension ITU.T.T871 {
     }
 }
 
-extension ITU.T.T871.Code {
-    public init(_ color: ITU.T.T871.Color) {
-        let equations = ITU.T.T871.Equations.bt601
+extension ITU.T.T.`871`.Code {
+    public init(_ color: ITU.T.T.`871`.Color) {
+        let equations = ITU.T.T.`871`.Equations.bt601
         let total = equations.total
         let red = Int64(color.red)
         let blue = Int64(color.blue)

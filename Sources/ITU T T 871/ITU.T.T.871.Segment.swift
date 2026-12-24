@@ -1,4 +1,4 @@
-extension ITU.T.T871 {
+extension ITU.T.T.`871` {
     @frozen public struct Segment: Hashable {
         public let version: Version
         public let density: Density
@@ -12,7 +12,7 @@ extension ITU.T.T871 {
     }
 }
 
-extension ITU.T.T871.Segment {
+extension ITU.T.T.`871`.Segment {
     static let identifier: [UInt8] = [0x4A, 0x46, 0x49, 0x46, 0x00]
 
     public init(_ segment: ITU.T.T.`81`.Segment) throws(Error) {
@@ -24,7 +24,7 @@ extension ITU.T.T871.Segment {
         let bytes = Array(parameters)
         guard bytes.starts(with: Self.identifier) else { throw .identifier }
         guard bytes.count >= 14 else { throw .length(bytes.count) }
-        guard let unit = ITU.T.T871.Density.Unit(rawValue: bytes[7]) else { throw .unit(bytes[7]) }
+        guard let unit = ITU.T.T.`871`.Density.Unit(rawValue: bytes[7]) else { throw .unit(bytes[7]) }
         let count = Int(bytes[12]) * Int(bytes[13])
         guard bytes.count == 14 + 3 * count else { throw .length(bytes.count) }
         self.init(

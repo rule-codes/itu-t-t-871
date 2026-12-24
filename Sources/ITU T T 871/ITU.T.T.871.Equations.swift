@@ -1,6 +1,6 @@
 import ITU_R_BT_601
 
-extension ITU.T.T871 {
+extension ITU.T.T.`871` {
     struct Equations {
         let red: Int64
         let green: Int64
@@ -16,6 +16,6 @@ extension ITU.T.T871 {
     }
 }
 
-extension ITU.T.T871.Equations {
+extension ITU.T.T.`871`.Equations {
     static let bt601 = Self(ITU.R.BT.`601`.weights)
 }

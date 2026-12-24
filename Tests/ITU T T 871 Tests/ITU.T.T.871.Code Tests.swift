@@ -1,9 +1,9 @@
 import ITU_T_T_871
 import Testing
 
-@Suite struct `ITU.T.T871.Code Tests` {
-    static func code(_ red: UInt8, _ green: UInt8, _ blue: UInt8) -> ITU.T.T871.Code {
-        .init(ITU.T.T871.Color(red: red, green: green, blue: blue))
+@Suite struct `ITU.T.T.871.Code Tests` {
+    static func code(_ red: UInt8, _ green: UInt8, _ blue: UInt8) -> ITU.T.T.`871`.Code {
+        .init(ITU.T.T.`871`.Color(red: red, green: green, blue: blue))
     }
 
     @Test func `every grey is its own luma with both colour differences at 128`() {
