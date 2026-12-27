@@ -26,7 +26,13 @@ extension ITU.T.T.`871`.Segment {
         guard bytes.count >= 14 else { throw .length(bytes.count) }
         guard let unit = ITU.T.T.`871`.Density.Unit(rawValue: bytes[7]) else { throw .unit(bytes[7]) }
         let count = Int(bytes[12]) * Int(bytes[13])
-        guard bytes.count == 14 + 3 * count else { throw .length(bytes.count) }
+        guard bytes.count == 14 + 3 * count, UInt16(exactly: 16 + 3 * count) != nil else { throw .length(bytes.count) }
+        var samples = bytes.dropFirst(14).makeIterator()
+        var pixels: [ITU.T.T.`871`.Color] = []
+        pixels.reserveCapacity(count)
+        while let red = samples.next(), let green = samples.next(), let blue = samples.next() {
+            pixels.append(.init(red: red, green: green, blue: blue))
+        }
         self.init(
             version: .init(major: bytes[5], minor: bytes[6]),
             density: .init(
@@ -34,22 +40,16 @@ extension ITU.T.T.`871`.Segment {
                 horizontal: UInt16(bytes[8]) << 8 | UInt16(bytes[9]),
                 vertical: UInt16(bytes[10]) << 8 | UInt16(bytes[11])
             ),
-            thumbnail: .init(
-                width: bytes[12],
-                height: bytes[13],
-                pixels: stride(from: 14, to: bytes.count, by: 3).map { start in
-                    .init(red: bytes[start], green: bytes[start + 1], blue: bytes[start + 2])
-                }
-            )
+            thumbnail: .init(width: bytes[12], height: bytes[13], pixels: pixels)
         )
     }
 
     public var parameters: [UInt8] {
         var bytes = Self.identifier
-        bytes.reserveCapacity(14 + 3 * (thumbnail?.pixels.count ?? 0))
+        bytes.reserveCapacity(14 &+ 3 &* (thumbnail?.pixels.count ?? 0))
         bytes += [version.major, version.minor, density.unit.rawValue]
         for value in [density.horizontal, density.vertical] {
-            bytes += [UInt8(value >> 8), UInt8(value & 0xFF)]
+            bytes += value.bytes
         }
         bytes += [thumbnail?.width ?? 0, thumbnail?.height ?? 0]
         for pixel in thumbnail?.pixels ?? [] {
@@ -60,7 +60,6 @@ extension ITU.T.T.`871`.Segment {
 
     public var bytes: [UInt8] {
         let parameters = parameters
-        let length = parameters.count + 2
-        return [0xFF, 0xE0, UInt8(length >> 8), UInt8(length & 0xFF)] + parameters
+        return [0xFF, 0xE0] + UInt16(truncatingIfNeeded: parameters.count + 2).bytes + parameters
     }
 }

@@ -16,10 +16,10 @@ import Testing
         #expect(Self.thumbnail(0, 2, count: 0) == nil)
     }
 
-    @Test func `the largest thumbnail fills a segment of 65,533 bytes, and a larger one is none`() throws {
-        let largest = try #require(Self.thumbnail(251, 87, count: 21_837))
+    @Test func `the largest thumbnail fills a segment of 65,530 bytes, and a larger one is none`() throws {
+        let largest = try #require(Self.thumbnail(122, 179, count: 21_838))
         let segment = ITU.T.T.`871`.Segment(thumbnail: largest)
-        #expect(segment.bytes.prefix(4) == [0xFF, 0xE0, 0xFF, 0xF7])
+        #expect(segment.bytes.prefix(4) == [0xFF, 0xE0, 0xFF, 0xFA])
         #expect(try ITU.T.T.`871`.Segment(parameters: segment.parameters) == segment)
         #expect(Self.thumbnail(210, 104, count: 21_840) == nil)
     }

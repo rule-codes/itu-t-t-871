@@ -6,14 +6,10 @@ extension ITU.T.T.`871` {
 
         public init?(width: UInt8, height: UInt8, pixels: [Color]) {
             let count = Int(width) * Int(height)
-            guard count > 0, count <= Self.limit, pixels.count == count else { return nil }
+            guard count > 0, pixels.count == count, UInt16(exactly: 16 + 3 * count) != nil else { return nil }
             self.width = width
             self.height = height
             self.pixels = pixels
         }
     }
-}
-
-extension ITU.T.T.`871`.Thumbnail {
-    static let limit = (Int(UInt16.max) - 16) / 3
 }

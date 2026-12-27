@@ -1,5 +1,6 @@
 extension UInt8 {
     init(rounding numerator: Int64, over denominator: Int64) {
-        self.init(clamping: Swift.max(0, 2 * numerator + denominator) / (2 * denominator))
+        let numerator = Swift.max(0, numerator &+ denominator / 2)
+        self.init(clamping: numerator.dividedReportingOverflow(by: denominator).partialValue)
     }
 }

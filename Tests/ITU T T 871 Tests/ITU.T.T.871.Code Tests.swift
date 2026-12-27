@@ -29,4 +29,22 @@ import Testing
         #expect(Self.code(0, 156, 52).luma == 98)
         #expect(Self.code(0, 204, 68).luma == 128)
     }
+
+    @Test func `a code is the equations of the standard in thousandths, rounded to the nearest whole number`() {
+        func rounded(_ numerator: Int, _ denominator: Int) -> UInt8 {
+            UInt8(clamping: max(0, 2 * numerator + denominator) / (2 * denominator))
+        }
+        let steps = [0, 1, 2, 63, 64, 100, 127, 128, 129, 200, 254, 255]
+        for red in steps {
+            for green in steps {
+                for blue in steps {
+                    let luma = 299 * red + 587 * green + 114 * blue
+                    let code = ITU.T.T.`871`.Code(.init(red: UInt8(red), green: UInt8(green), blue: UInt8(blue)))
+                    #expect(code.luma == rounded(luma, 1000))
+                    #expect(code.blue == rounded(1000 * blue - luma + 128 * 1772, 1772))
+                    #expect(code.red == rounded(1000 * red - luma + 128 * 1402, 1402))
+                }
+            }
+        }
+    }
 }

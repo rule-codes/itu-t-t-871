@@ -65,6 +65,11 @@ import Testing
         }
     }
 
+    @Test func `a thumbnail too large for the length field of a segment is refused`() {
+        let bytes = Self.plain.prefix(12) + [210, 104] + [UInt8](repeating: 0, count: 3 * 21_840)
+        #expect(throws: ITU.T.T.`871`.Segment.Error.length(65_534)) { try ITU.T.T.`871`.Segment(parameters: bytes) }
+    }
+
     @Test func `the density units are 0, 1 and 2, and another is refused`() throws {
         #expect(try ITU.T.T.`871`.Segment(parameters: Self.changed(7, to: 0)).density.unit == .aspect)
         #expect(try ITU.T.T.`871`.Segment(parameters: Self.changed(7, to: 2)).density.unit == .centimetre)

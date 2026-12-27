@@ -15,17 +15,20 @@ extension ITU.T.T.`871` {
 extension ITU.T.T.`871`.Color {
     public init(_ code: ITU.T.T.`871`.Code) {
         let equations = ITU.T.T.`871`.Equations.bt601
-        let total = equations.total
+        let redWeight = Int64(equations.red)
+        let greenWeight = Int64(equations.green)
+        let blueWeight = Int64(equations.blue)
+        let total = redWeight + greenWeight + blueWeight
         let luma = Int64(code.luma)
-        let blue = 2 * (total - equations.blue) * (Int64(code.blue) - 128)
-        let red = 2 * (total - equations.red) * (Int64(code.red) - 128)
+        let blue = 2 * (total - blueWeight) * (Int64(code.blue) - 128)
+        let red = 2 * (total - redWeight) * (Int64(code.red) - 128)
         self.init(
-            red: .init(rounding: total * luma + red, over: total),
-            green: .init(
-                rounding: total * equations.green * luma - equations.blue * blue - equations.red * red,
-                over: total * equations.green
+            red: UInt8(rounding: total * luma + red, over: total),
+            green: UInt8(
+                rounding: total * greenWeight * luma - blueWeight * blue - redWeight * red,
+                over: total * greenWeight
             ),
-            blue: .init(rounding: total * luma + blue, over: total)
+            blue: UInt8(rounding: total * luma + blue, over: total)
         )
     }
 }
