@@ -11,6 +11,10 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `.package(url: "https://github.com/rule-codes/itu-t-t-871", branch: "main")`
 - `.product(name: "ITU T T 871", package: "itu-t-t-871")`
 
+Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; to use both, write:
+
+`.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
+
 ## Products
 
 - `ITU T T 871` (library)
@@ -22,3 +26,17 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - tvOS 27
 - watchOS 27
 - visionOS 27
+
+## Interface
+
+### ITU_T_T_871
+
+- `ITU.T.T.871` (enum)
+- `ITU.T.T.871.Code` (struct)
+- `ITU.T.T.871.Color` (struct)
+- `ITU.T.T.871.Density` (struct)
+- `ITU.T.T.871.Density.Unit` (enum)
+- `ITU.T.T.871.Segment` (struct)
+- `ITU.T.T.871.Segment.Error` (enum)
+- `ITU.T.T.871.Thumbnail` (struct)
+- `ITU.T.T.871.Version` (struct)
